@@ -56,11 +56,12 @@ class ProtMissalignmentBase(EMProtocol):
 
         try:
             ts = self.tsDict[tsId]
-            tsDir = self._makeImodDir(tsId)
+            tsDir = self._makeTsDir(tsId)
+            name = self.getImodName(tsId)
 
             present = ts.getTsPresentAcqOrders()
             self.writeRawTltFile(ts, tsDir, present=present)
-            self.writeXfFile(ts, join(tsDir, f'{tsId}.xf'), present=present)
+            self.writeXfFile(ts, join(tsDir, f'{name}.xf'), present=present)
 
             source = ts.getFirstItem().getFileName()
             destination = join(tsDir, f'{tsId}.st')
@@ -130,11 +131,13 @@ class ProtMissalignmentBase(EMProtocol):
         """Tilt-series that were converted correctly (files and XML)."""
         return [tsId for tsId in self.tsDict if tsId not in self.failedTsIds]
 
-    def _makeImodDir(self, tsId):
-        imodDir = self._getExtraPath('imod')
-        name = f'TS_{tsId}'
-        tsDir = os.path.join(imodDir, name)
+    def getImodName(self,tsId):
+        return f'TS_{tsId}'
+
+    def _makeTsDir(self, tsId):
+        tsDir = join(self.getImodDir(), self.getImodName(tsId))
         makePath(tsDir)
+        return tsDir
 
     def getImodDir(self):
         return abspath(self._getExtraPath('imod'))
@@ -202,8 +205,8 @@ class ProtMissalignmentBase(EMProtocol):
         :param ts_folder: path of the directory in which the tlt file will be generated.
         :param present: retrieve ts acquisition order.
         """
-        xtiltPath = ts_folder + '/%s.rawtlt' % ts.getTsId()
-        with open(xtiltPath, 'w') as f:
+        rawtltPath = join(ts_folder, f'{self.getImodName(ts.getTsId())}.rawtlt')
+        with open(rawtltPath, 'w') as f:
             for ti in ts.iterItems(orderBy=ts.INDEX):
                 if ti.getAcquisitionOrder() not in present:
                     continue
