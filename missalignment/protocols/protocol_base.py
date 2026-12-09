@@ -101,6 +101,7 @@ class ProtMissalignmentBase(EMProtocol):
             f'--input-dir {self.getImodDir()}',
             f'--output-dir {self.getOutputDir()}',
             f'--tilt-axis-angle {tilt_angle}',
+            f'--output-pixel-size {self.prepare_stacks.get()}',
             f'--volume-shape {shape[0]} {shape[1]} {shape[2]}'
         ]
         if self.prepare_stacks.get():
@@ -111,7 +112,7 @@ class ProtMissalignmentBase(EMProtocol):
 
         Plugin.runMissalignment(self, f'python "{ETOMO_TO_WARP}"', args, useGpu=False)
 
-        missing = [tsId for tsId in ready if not exists(join(self.getOutputDir(), f'{tsId}.xml'))]
+        missing = [tsId for tsId in ready if not exists(join(self.getOutputDir(), f'{self._getImodName(tsId)}.xml'))]
         self.failedTsIds.extend(missing)
         if missing:
             logger.warning(redStr(f'No XML was created for: {missing}. They will not be used.'))
