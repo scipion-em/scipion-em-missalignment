@@ -56,14 +56,14 @@ class ProtMissalignmentBase(EMProtocol):
 
         try:
             ts = self.tsDict[tsId]
-            imodDir = self._makeImodDir(tsId)
+            tsDir = self._makeImodDir(tsId)
 
             present = ts.getTsPresentAcqOrders()
-            self.writeRawTltFile(ts, imodDir, present=present)
-            self.writeXfFile(ts, join(imodDir, f'{tsId}.xf'), present=present)
+            self.writeRawTltFile(ts, tsDir, present=present)
+            self.writeXfFile(ts, join(tsDir, f'{tsId}.xf'), present=present)
 
             source = ts.getFirstItem().getFileName()
-            destination = join(imodDir, f'{tsId}.st')
+            destination = join(tsDir, f'{tsId}.st')
             if ts.hasExcludedViews():
                 ts.reStack(source, destination, present)
             else:
@@ -131,9 +131,10 @@ class ProtMissalignmentBase(EMProtocol):
         return [tsId for tsId in self.tsDict if tsId not in self.failedTsIds]
 
     def _makeImodDir(self, tsId):
-        tsDir = self._getExtraPath('imod', tsId)
+        imodDir = self._getExtraPath('imod')
+        name = f'TS_{tsId}'
+        tsDir = os.path.join(imodDir, name)
         makePath(tsDir)
-        return tsDir
 
     def getImodDir(self):
         return abspath(self._getExtraPath('imod'))
