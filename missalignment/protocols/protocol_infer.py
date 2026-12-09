@@ -346,7 +346,7 @@ class ProtMissalignmentInfer(ProtMissalignmentBase):
     def _getAlignedMatrices(self, ts):
         """{acquisition order: 3x3 matrix} for the active views of a series, from the aligned XML."""
         tsId = ts.getTsId()
-        name = self._getImodName(tsId)
+        name = self.getImodName(tsId)
         xmlPath = join(self.getOutputDir(), f'{name}.xml')
         xfPath = join(self.getImodDir(), name, f'{name}.xf')
 

@@ -95,7 +95,6 @@ class TestMissalignment(TestBaseCentralizedLayer):
             cyanStr(
                 '\n-------------------------------- PREVIOUS PROTOCOLS FINISHED ---------------------------------'))
         return importedTs
-
     @classmethod
     def _excludeSetViews(cls,
                          inSet: Union[SetOfTiltSeries],
