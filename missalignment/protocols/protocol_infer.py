@@ -228,7 +228,7 @@ class ProtMissalignmentInfer(ProtMissalignmentBase):
 
         try:
             ts = self.tsDict[tsId]
-            xmlFile = self._getExtraPath('warp_tiltseries', f'{tsId}.xml')
+            xmlFile = self._getExtraPath('warp_tiltseries', f'{self.getImodName(tsId)}.xml')
 
             if not exists(xmlFile):
                 raise FileNotFoundError(xmlFile)
