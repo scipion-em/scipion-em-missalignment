@@ -101,9 +101,9 @@ class ProtMissalignmentBase(EMProtocol):
             f'--input-dir {self.getImodDir()}',
             f'--output-dir {self.getOutputDir()}',
             f'--tilt-axis-angle {tilt_angle}',
-            f'--output-pixel-size {self.prepare_stacks.get()}',
             f'--volume-shape {shape[0]} {shape[1]} {shape[2]}'
         ]
+
         if self.prepare_stacks.get():
             args.append(f'--output-pixel-size {self.prepare_stacks.get()}')
         else:
