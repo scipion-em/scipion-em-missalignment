@@ -64,7 +64,7 @@ class ProtMissalignmentBase(EMProtocol):
             self.writeXfFile(ts, join(tsDir, f'{name}.xf'), present=present)
 
             source = ts.getFirstItem().getFileName()
-            destination = join(tsDir, f'{tsId}.st')
+            destination = join(tsDir, f'{name}.st')
             if ts.hasExcludedViews():
                 ts.reStack(source, destination, present)
             else:
